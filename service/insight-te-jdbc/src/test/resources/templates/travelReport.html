@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    :root {
+      --fore-color: #111;
+      --secondary-fore-color: #444;
+      --back-color: #f8f8f8;
+      --secondary-back-color: #f0f0f0;
+      --blockquote-color: #f57c00;
+      --pre-color: #1565c0;
+      --border-color: #aaa;
+      --secondary-border-color: #ddd;
+      --heading-ratio: 1.19;
+      --universal-margin: 0.5rem;
+      --universal-padding: 0.5rem;
+      --universal-border-radius: 0.125rem;
+      --a-link-color: #0277bd;
+      --a-visited-color: #01579b;
+    }
+
+    html {
+      font-size: 12px;
+    }
+
+    a, b, del, em, i, ins, q, span, strong, u {
+      font-size: 1em;
+    }
+
+    html, * {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    * {
+      font-size: 1rem;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0;
+      display: table;
+      padding: 0 0 20px 0;
+    }
+
+    td {
+      padding: 0 10px 0 10px;
+    }
+  </style>
+  <!--/*@thymesVar id="te" type="com.pccwglobal.insight.te.common.vo.TravelAndEntertainmentVo"*/-->
+  <title th:text="${te.getOTRefNo()}"></title>
+</head>
+<body style="margin: 0 0;">
+<table style="border: 1px solid black; width: 100%; margin: 0 auto;">
+  <tr>
+    <td style="border-bottom: 1px solid black;">
+      <table style="padding: 0;position: relative; width: 100%;">
+        <tr>
+          <td width="55%"><strong th:text="${te.getOTRefNo()}"></strong></td>
+          <td align="right">Request Date:</td>
+          <td style="width:5px;"></td>
+          <td th:text="|${T(com.pccwglobal.insight.te.common.utils.Utils).formatDate(te.getReqDate(), 'dd-MMM-yyyy HH:mm')}|"></td>
+        </tr>
+        <tr style="height:5px;">
+          <td></td>
+          <td></td>
+          <td style="width:5px;"></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>
+            <strong th:text="|Status: ${te.getFormStatusVo()?.getDescription()}|"></strong>
+          </td>
+          <td align="right">Total Balance:</td>
+          <td style="width:5px;"></td>
+          <td th:text="|${te.getLocalCcy()} ${#numbers.formatDecimal((te.getBalance() == null ? 0.0 : te.getBalance()), 1, 'COMMA', 2, 'POINT')}|"></td>
+        </tr>
+        <tr>
+          <td align="left">
+            <table style="padding: 0;position: relative; width: 100%;">
+              <tr th:if="${te.getMasterTE() != null}">
+                <td style="padding: 0"><strong>Master T&E</strong></td>
+                <td style="padding: 0" th:text="${te.getMasterTE().getRefNo()}"></td>
+                <td style="padding: 0"
+                    th:text="${te.getMasterTE().getStatus() != null ? te.getMasterTE().getStatus().getDescription() : ''}"></td>
+                <td style="padding: 0"
+                    th:text="|${te.getMasterTE().getCurrency()} ${#numbers.formatDecimal((te.getMasterTE().getBalance() == null ? 0.0 : te.getMasterTE().getBalance()), 1, 'COMMA', 2, 'POINT')}|"></td>
+              </tr>
+              <tr th:each="related, relatedState: ${te.getRelatedTEs()}">
+                <td style="padding: 0"><strong th:if="${relatedState.index == 0}">Additional
+                  T&Es</strong></td>
+                <td style="padding: 0" th:text="${related.getRefNo()}"></td>
+                <td style="padding: 0" th:text="${related.getStatus()?.getDescription()}"></td>
+                <td style="padding: 0"
+                    th:text="|${related.getCurrency()} ${#numbers.formatDecimal((related.getBalance() == null ? 0.0 : related.getBalance()), 1, 'COMMA', 2, 'POINT')}|"></td>
+              </tr>
+            </table>
+          </td>
+          <td align="right" valign="bottom">Sum of Additional T&Es:</td>
+          <td style="width:5px;"></td>
+          <td valign="bottom"
+              th:text="|${te.getLocalCcy()} ${#numbers.formatDecimal(relatedTotalBlance, 1, 'COMMA', 2, 'POINT')}|"></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td align="right">Grand Total:</td>
+          <td style="width:5px;"></td>
+          <td th:text="|${te.getLocalCcy()} ${#numbers.formatDecimal(grandTotal, 1, 'COMMA', 2, 'POINT')}|"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr th:if="|${te.getGroupApproval() eq true and te.getFormStatus() eq 'G' and (te.getTravelFareJust()?.trim() > '' or te.getHotelJust()?.trim() > '' or te.getAddTptJust()?.trim() > '')}|">
+    <td colspan="2" align="center" style="border-bottom: 1px solid black;">
+      <strong>This T&E is awaiting approval by Group MD and Group CFO. Do NOT use this T&E to buy any tickets until it has been approved.</strong>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-bottom: 1px solid black;">
+      <table style="position: relative; width: 100%;table-layout: fixed;">
+        <tbody>
+        <tr>
+          <td colspan="3"><h4>User</h4></td>
+        </tr>
+        <tr>
+          <td align="right">Requester</td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getRequesterVo().getStaffNameLast()}, ${te.getRequesterVo().getStaffNickname()} ${te.getRequesterVo().getStaffNameFirst()}|">
+          </td>
+          <td></td>
+        </tr>
+        <tr>
+          <td align="right">Position</td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getRequesterVo() != null && te.getRequesterVo().getTitleText() != null ? te.getRequesterVo().getTitleText() : ''}|">
+          </td>
+          <td></td>
+        </tr>
+        <tr>
+          <td align="right">Department</td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getDepartmentText()?:''}|"></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-bottom: 1px solid black;">
+      <table style="width: 100%;">
+        <tr>
+          <td colspan="2">
+            <h4>Travel Plans</h4>
+          </td>
+        </tr>
+        <tr>
+          <td style="width: 50%;">Who will be covering your duties during your
+            travel?
+          </td>
+          <td>
+            <p style="border-bottom: 1px solid black;"
+               th:text="|${te.getCoverDutyVo()?.getStaffNameLast()?:''} ${te.getCoverDutyVo() != null ? ',': ''} ${te.getCoverDutyVo()?.getStaffNickname()?:''} ${te.getCoverDutyVo()?.getStaffNameFirst()?:''}|"></p>
+          </td>
+        </tr>
+        <tr th:each="plan, planState: ${te.getTravelPlans()}">
+          <td colspan="2">
+            <table border="1px solid black" style="position: relative;width: 100%;">
+              <tr>
+                <td colspan="4">
+                  <h4 th:text="|${planState.index + 1 + '. '} ${#strings.isEmpty(plan.getCity()) ? '' : plan.getCity() + ','} ${plan.getDestText()?:''} (${plan.getDest()?:''}) ${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getFrom(), 'dd-MMM-yyyy')} to ${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getTo(), 'dd-MMM-yyyy')}|"></h4>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4" th:text="|Reason For Travel:     ${plan.getReason()}|">
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4"
+                    th:text="|Total Expenses   ${te.getLocalCcy()} ${#numbers.formatDecimal(plan.getTotalCost(), 1, 'COMMA', 2, 'POINT')} ( Air Fare: ${te.getLocalCcy()} ${#numbers.formatDecimal(plan.getAirFare(), 1, 'COMMA', 2, 'POINT')} )|">
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4">
+                  <h4>Detail</h4>
+                </td>
+              </tr>
+              <tr>
+                <td style="border-right: none;">
+                  From
+                </td>
+                <td style="border-left: none;"
+                    th:text="${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getFrom(), 'dd-MMM-yyyy')}">
+                </td>
+                <td style="border-right: none;">
+                  To
+                </td>
+                <td style="border-left: none;"
+                    th:text="${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getTo(), 'dd-MMM-yyyy')}">
+                </td>
+              </tr>
+              <tr>
+                <td th:text="|Join Event/Forum ? ${plan.getEvent() != null ? 'Yes' : 'No'}|"></td>
+                <td colspan="3"
+                    th:text="|Event Name: ${plan.getEvent() != null ? plan.getEvent().getEventName() : ''}|"></td>
+              </tr>
+              <tr>
+                <td colspan="4"
+                    th:text="|Join Reason: ${plan?.getEvent()?.getJoinReasonText() ?: ''}|">Join
+                  Reason:
+                </td>
+              </tr>
+              <tr>
+                <td style="border-right: none;">
+                  Country of Destination
+                </td>
+                <td style="border-left: none;" th:text="${plan?.getDestText() ?: ''}"></td>
+                <td style="border-right: none;">Cities</td>
+                <td style="border-left: none;" th:text="${plan?.getCity() ?: ''}"></td>
+              </tr>
+              <tr>
+                <td th:text="|Travel Time: ${plan?.getFlightHour() ?: ''} Hours (Exclude transit time)|"></td>
+                <td th:text="|Travel Class: ${te.getTravelClass() ?: ''}|"></td>
+                <td th:text="|Hotel Stars: ${plan.getHotelStar() ?: ''}|"></td>
+                <td th:text="|Contact Details: ${plan.getContact() ?: ''}|"></td>
+              </tr>
+              <tr>
+                <td colspan="4"><h4>Expense</h4></td>
+              </tr>
+              <tr>
+                <td style="border-right: none;">Travel Fare</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getAirFare(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+                <td style="border-right: none;">Accommodation</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getHotelAndTax(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+              </tr>
+              <tr>
+                <td style="border-right: none;">Other Traveling Fare</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getOtherTravelFare(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+                <td style="border-right: none;">Entertainment</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getEntertainment(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+              </tr>
+              <tr>
+                <td style="border-right: none;">Daily Regular Expenses</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getDailyRegularExpense(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+                <td style="border-right: none;">Other Expenses e.g. Conference</td>
+                <td align="right" style="border-left: none;"
+                    th:text="|${#numbers.formatDecimal(plan.getOtherExpense(), 1, 'COMMA', 2, 'POINT')} ${te.getLocalCcy()}|"></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-bottom: 1px solid black;">
+      <table style="position: relative;width: 100%;table-layout: fixed;">
+        <tr>
+          <td colspan="2">
+            <h4>Justifications</h4>
+          </td>
+        </tr>
+        <tr>
+          <td align="right">Justification for Other Expenses</td>
+          <td><p style="border-bottom: 1px solid black;" th:utext="${te.getOthrExpDesc() ?: '&nbsp;'}"></p>
+          </td>
+        </tr>
+        <tr>
+          <td align="right">Additional Remarks</td>
+          <td><p style="border-bottom: 1px solid black;" th:utext="${te.getAddRemark() ?: '&nbsp;'}"></p>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <h4>Group Approval Required</h4>
+          </td>
+        </tr>
+        <tr>
+          <td align="right">Travel Fare</td>
+          <td>
+            <p style="border-bottom: 1px solid black;"
+               th:utext="${te.getTravelFareJust() ?: '&nbsp;'}"></p>
+          </td>
+        </tr>
+        <tr>
+          <td align="right">Hotel</td>
+          <td><p style="border-bottom: 1px solid black;"
+                 th:utext="${te.getHotelJust() ?: '&nbsp;'}"></p>
+          </td>
+        </tr>
+        <tr>
+          <td align="right">Additional Transport</td>
+          <td><p style="border-bottom: 1px solid black;"
+                 th:utext="${te.getAddTptJust() ?: '&nbsp;'}"></p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="border-bottom: 1px solid black;">
+      <table style="position: relative;width: 100%;table-layout: fixed;">
+        <tr>
+          <td colspan="2">
+            <h4>Approvals</h4>
+          </td>
+        </tr>
+        <tr th:each="approver, iterStat: ${te.getApprovers()}">
+          <td align="right"
+              th:text="${iterStat.index == 0 ? 'Approver' : ''}"></td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${approver.getStaffNameLast()?: ''}, ${approver.getStaffNickname()?:''} ${approver.getStaffNameFirst()?:''}|"></td>
+          <td th:text="${approver.getApprovalStatus()?.getDescription()}"></td>
+          <td th:text="${approver.getActionDateTime() != null && approver.getActionDateTime() != '0000-00-00 00:00:00' ? T(com.pccwglobal.insight.te.common.utils.Utils).formatActionDate(approver.getActionDateTime(), 'dd-MMM-yyyy HH:mm'): ''}"></td>
+        </tr>
+        <tr>
+          <td align="right">
+            Regional Sales Head
+          </td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getSalesApproverVo()?.getStaffNameLast()?: ''}${te.getSalesApproverVo() != null ? ',' : ''} ${te.getSalesApproverVo()?.getStaffNickname()?:''} ${te.getSalesApproverVo()?.getStaffNameFirst()?:''}|"></td>
+          <td th:text="${te.getSalesApproverVo()?.getApprovalStatus()?.getDescription()}"></td>
+          <td th:text="${te.getSalesApproverVo()?.getActionDateTime() != null && te.getSalesApproverVo()?.getActionDateTime() != '0000-00-00 00:00:00' ? T(com.pccwglobal.insight.te.common.utils.Utils).formatActionDate(te.getSalesApproverVo()?.getActionDateTime(), 'dd-MMM-yyyy HH:mm') : ''}"></td>
+        </tr>
+        <tr>
+          <td align="right">CEO Approval</td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getCeoApproverVo()?.getStaffNameLast()?: ''}${te.getCeoApproverVo() != null ? ',' : ''} ${te.getCeoApproverVo()?.getStaffNickname()?:''} ${te.getCeoApproverVo()?.getStaffNameFirst()?:''}|"></td>
+          <td th:text="${te.getCeoApproverVo()?.getApprovalStatus()?.getDescription()}"></td>
+          <td th:text="${te.getCeoApproverVo()?.getActionDateTime() != null && te.getCeoApproverVo()?.getActionDateTime() != '0000-00-00 00:00:00' ? T(com.pccwglobal.insight.te.common.utils.Utils).formatActionDate(te.getCeoApproverVo()?.getActionDateTime(), 'dd-MMM-yyyy HH:mm') : ''}"></td>
+        </tr>
+        <tr th:if="${te.getGroupApproverVo()}">
+          <td align="right">Group Approval</td>
+          <td style="border-bottom: 1px solid black;"
+              th:text="|${te.getGroupApproverVo()?.getStaffNameLast()?: ''}${te.getGroupApproverVo() != null ? ',' : ''} ${te.getGroupApproverVo()?.getStaffNickname()?:''} ${te.getGroupApproverVo()?.getStaffNameFirst()?:''}|"></td>
+          <td th:text="${te.getGroupApproverVo()?.getApprovalStatus()?.getDescription()}"></td>
+          <td th:text="${te.getGroupApproverVo()?.getActionDateTime() != null && te.getGroupApproverVo()?.getActionDateTime() != '0000-00-00 00:00:00' ? T(com.pccwglobal.insight.te.common.utils.Utils).formatActionDate(te.getGroupApproverVo()?.getActionDateTime(), 'dd-MMM-yyyy HH:mm') : ''}"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,70 @@
+management:
+  endpoint:
+    env:
+      enabled: true
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+server:
+  servlet:
+    context-path: /Insight-2.0-te-api
+  port: 8080
+  forward-headers-strategy: framework
+logging:
+  level:
+    root: DEBUG
+spring:
+  datasource:
+    url: jdbc:tc:mysql:5.7.27://localhost:3306/WebHynet?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull&TC_INITSCRIPT=insight.sql
+    #    url: jdbc:mysql://192.168.79.51:3306/WebHynet?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull
+    username: insight
+    password: insight
+    #    username: developer
+    #    password: fordev2017
+    #    driver-class-name: com.mysql.jdbc.Driver
+#    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+
+logging.level.com.zaxxer.hikari.HikariConfig: DEBUG
+
+currentUserServiceUrl: /common-esb/user/currentUser
+healthCheckPath: /check
+devMode: true
+filterEnable: false
+filterUrlPattern: /*
+jwtoken: "rO0ABXNyACZvcmcuam9zZTRqLmp3ay5FbGxpcHRpY0N1cnZlSnNvbldlYktleS7tXuAQx3P/AgABTAAJY3VydmVOYW1ldAASTGphdmEvbGFuZy9TdHJpbmc7eHIAH29yZy5qb3NlNGouandrLlB1YmxpY0pzb25XZWJLZXmHF8wJFGyw/gIABloAGHdyaXRlT3V0UHJpdmF0ZUtleVRvSnNvbkwAEGNlcnRpZmljYXRlQ2hhaW50ABBMamF2YS91dGlsL0xpc3Q7TAAKcHJpdmF0ZUtleXQAGkxqYXZhL3NlY3VyaXR5L1ByaXZhdGVLZXk7TAADeDV0cQB+AAFMAAd4NXRTMjU2cQB+AAFMAAN4NXVxAH4AAXhyABlvcmcuam9zZTRqLmp3ay5Kc29uV2ViS2V5XwTUA4zT+RoCAARMAAlhbGdvcml0aG1xAH4AAUwAA2tleXQAE0xqYXZhL3NlY3VyaXR5L0tleTtMAAVrZXlJZHEAfgABTAADdXNlcQB+AAF4cHBzcgAUamF2YS5zZWN1cml0eS5LZXlSZXC9+U+ziJqlQwIABEwACWFsZ29yaXRobXEAfgABWwAHZW5jb2RlZHQAAltCTAAGZm9ybWF0cQB+AAFMAAR0eXBldAAbTGphdmEvc2VjdXJpdHkvS2V5UmVwJFR5cGU7eHB0AAJFQ3VyAAJbQqzzF/gGCFTgAgAAeHAAAACeMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBsSWvJw8rdYqyyWn26Hj6CQuecfA38r6gX+z2oxjMx+H/FK2yLUOI12n7kdVdvVfAMlkn9h8DEZEHLCL+PuLqraoARw3O/pQru6N4lVk3YwEJdpmTN4PIbYZZo1cBLtiDZ431DEQqBPyIwf37Xrg3rKFRZWaudwE9XvnGzWB9cXC9WZp0AAVYLjUwOX5yABlqYXZhLnNlY3VyaXR5LktleVJlcCRUeXBlAAAAAAAAAAASAAB4cgAOamF2YS5sYW5nLkVudW0AAAAAAAAAABIAAHhwdAAGUFVCTElDdAAHTGVvbkxhaXAAcHNxAH4ACHEAfgAMdXEAfgANAAAAYTBfAgEAMBAGByqGSM49AgEGBSuBBAAjBEgwRgIBAQRBpqSkbC2AY2jmTwwzNH0GpAKZf2t3zd9LFiJyDwjHGRHhDvQf94/lRoqh5kA0ze5YSsY18dmJZFwLXH/dzfCEPpl0AAZQS0NTIzh+cQB+ABB0AAdQUklWQVRFcHBwdAAFUC01MjE="
+apiServleEnable: false
+apiServletUrlMappings: /restful/*
+authorizeServicePath: /pccw-insight-security-rest/app/common/user/authorize
+
+apiPathMapping: "app,dev-inapi-gw-hht5.it.pccwglobal.com:443;esb,dev-inapi-gw-hht5.it.pccwglobal.com:443"
+casServer: "https://dev-incas3-tmh2.it.pccwglobal.com/cas"
+casServerLoginUrl: /login
+currentUserServer: "https://dev-inapi-gw-hht5.it.pccwglobal.com:8243"
+currentUserServiceToken: 67a84698d166c3f0cd84bd2ed43c8b62
+apiServer: "https://dev-inapi-gw-hht5.it.pccwglobal.com:443"
+apiService:
+apiToken: 67a84698d166c3f0cd84bd2ed43c8b62
+apiUserkey: ed98dff356f1ecb71898e5a943466c11
+apiPrefix:
+serverName: "https://dev-ninha1-hht5.it.pccwglobal.com"
+
+insight:
+  db:
+    host-port: 192.168.79.51:3306
+    schema: WebHynet
+    user: developer
+    password: fordev2017
+
+logging.level.com.pccw: DEBUG
+
+springfox:
+  documentation:
+    swagger:
+      v2:
+        path: /swagger.v2.json
+
+gsPath: "/tmp/"

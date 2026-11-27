@@ -1,0 +1,75 @@
+apiPathMapping: "app,dev-inapi-gw.it.pccwglobal.com:8243;esb,dev-inapi-gw.it.pccwglobal.com:8243"
+casServer: "https://sso-sit.pccwglobal.com"
+casServerLoginUrl: /login
+currentUserServer: "https://dev-inapi-gw.it.pccwglobal.com:8243"
+currentUserServiceToken: 67a84698d166c3f0cd84bd2ed43c8b62
+apiServer: "https://dev-inapi-gw.it.pccwglobal.com:8243"
+apiService:
+apiToken: 67a84698d166c3f0cd84bd2ed43c8b62
+apiUserkey: ed98dff356f1ecb71898e5a943466c11
+apiPrefix:
+serverName: "https://insight-sit.pccwglobal.com"
+
+appUrlPrefix: https://insight-sit.pccwglobal.com/Insight-2.0-te-ui/#/te/
+
+spring:
+  jackson:
+    time-zone: 'GMT+8'
+  mail:
+    host: smtp.pccwglobal.com
+    port: 25
+  cloud:
+    gcp:
+      project-id: cs-sit-app-serv-proj-a476694f
+      credentials:
+        location: "file:/run/secrets/sit-hk-credentials.json"
+insight:
+  db:
+    host-port: "sit-indb.bss.pccwglobal.com:3306"
+    schema: WebHynet
+    user: devdcninte
+    password: '{cipher}AgCAjuZV53WDh2znkBtrUBv3BeHgb3oQD9X+b9gTsGWQUN2O3IX9+WOLOKJ4axWXAUCLm1QT2laO3zUrkUeluJ8SHC/1UBn/rCRWgiV/JdBxvlBqCXn6L8E/CHsI4KupPK038PtxXEi0wqfPaks8PKOkgK9IojscZEi7kwL+yFrbzfS9/mUZE1owmnbYIV6Wob7gD3L41B4H7e9JUHo4p3GGigcj6jvNpcecLRtxayvQUjbomA4MZ7BhS6gIhqISfEeqMnRQja1mMUC804Bw8I+9UWEYiOR65f8xjT1Ggn+PpcHrkGU9G5MejQ32zaufS7DYTE8FjOfgU9rO4oxY0rhLPPC+GeCiMeazpmM7ibnCW8wql9zxixgwLU0EQJkXwHZq5L8NtZu6om0Q/02+nXqQAXzegD8XYonP1OQaf8iCjzkGPs2tQGgjdB+9AnlnqMCf38LFXmazswB3qI46EfrpDwD4lSroO/aIxlwKwxqLFdkp1QvvL7OYTgfhX/3VMZRdFbpo8M+hD4FhvQVs8uy+/b9bg6otfKFZGUud538oWgiDqd9BP1xA3/UpMD1Gtq63OWvl/EplVlv/5Hy2Th0RJavlfB41N21EAncMWL7ylP6EZ4paXWHTQgJPt1nBKYvC2vxtecWvwY/NUhgjIzKL76ejRET877fEvY2pYSHTvsjQGKcjZssIVMiyV8ZLaXrQRDAIu1eavt0o/7toxl5cC6e+FRCSCqDWxgo8oHNV5Q=='
+
+springfox:
+  documentation:
+    swagger:
+      v2:
+        path: /swagger.v2.json
+
+mailfrom: insight-noreply-sit@pccwglobal.com
+
+cron:
+  clear:
+    all:
+      cache: "0 1 1 * * ?"
+
+gsPath: "gs://be_sit_insight_te_asia-east2"
+
+logging:
+  level:
+    com:
+      pccw: DEBUG
+logging.level.com.pccwglobal: DEBUG
+logging.level.org.springframework.web.client.RestTemplate: DEBUG
+logging.level.org.apache.http: DEBUG
+
+encrypt:
+  key-store:
+    location: ${ENCRYPT_KEYSTORE_LOC}
+    alias: ${ENCRYPT_ALIAS}
+    password: ${ENCRYPT_PASSWORD}
+    secret: ${ENCRYPT_SECRET}
+
+tyk:
+  base-uri: https://api.test.corp.consoleconnect.com
+  app:
+    te:
+      app-uri: cs-tande-service
+      oauth-token-uri: https://auth.test.consoleconnect.com/oauth/token
+      client-id: 4JG6kgbyU0UJkw62id5leMU5gzqhIuid
+      client-secret: qsioJ1z-yG2qRgTznodsEuafvcmTJ-WslMupxUylyodKox0Kr0FGgR96ngVGRK30
+      audience: api.test.corp.consoleconnect.com	
+    bond-common:
+      app-uri: cs-bond-common
+      authorization-api: ${tyk.app.bond-common.app-uri}/auth/checkPermission		
+

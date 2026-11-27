@@ -1,0 +1,37 @@
+server:
+  servlet:
+    context-path: /Insight-2.0-te-api
+appUrlPrefix: http://localhost:8080/Insight-2.0-te-ui/#/te/
+
+spring:
+  datasource:
+    #url: jdbc:tc:mysql:5.7.28:///WebHynet?zeroDateTimeBehavior=convertToNull&sessionVariables=sql_mode=''&useGmtMillisForDatetimes=true&serverTimezone=Hongkong&useSSL=false&allowPublicKeyRetrieval=true&TC_INITSCRIPT=insight.sql
+    #    url: jdbc:mysql://192.168.79.51:3306/WebHynet?autoReconnect=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull
+    username: insight
+    password: insight
+    #    username: developer
+    #    password: fordev2017
+    #    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:test;MODE=MySQL
+  mail:
+    host: smtp1-tmh2.it.pccwglobal.com
+    port: 25
+  cloud:
+    config:
+      enabled: false
+    gcp:
+      storage:
+        enabled: false
+      core:
+        enabled: false
+
+logging:
+  level:
+    com.pccwglobal.insight.te.jdbc.mapper.GenericCodeMapper: DEBUG
+    com.pccwglobal.insight.te.jdbc.mapper.OverseaTravelMapper: DEBUG
+    com.pccwglobal.insight.te.jdbc.mapper.StaffInfoMapper: DEBUG
+
+mailfrom: insight-noreply-local@pccwglobal.com
+
+gsPath: "/tmp"

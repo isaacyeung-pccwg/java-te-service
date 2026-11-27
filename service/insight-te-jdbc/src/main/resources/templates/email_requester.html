@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+This is to notify you that your Travel and Entertainment application is <span th:text="${newStatus}"></span> by <span th:text="${currentUser.getFullName()}"></span>
+<br/>
+<p>Reference number : <span th:text="${te.getOTRefNo()}"></span></p>
+<div th:if="${te.getFormStatus() != null && te.getFormStatus().equalsIgnoreCase('H')}">
+  <p>Hold Reason : <span th:text="${te.getHoldReason()}"></span></p>
+</div>
+
+************************************************************<br/>
+Please Note: If clicking on the URL does not work,<br/>
+please copy and paste the entire URL in your browser window<br/>
+************************************************************<br/>
+
+<p th:text="|${appUrlPrefix}${te.getID()}|"></p>

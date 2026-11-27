@@ -1,0 +1,9 @@
+{
+  "properties": [
+    {
+      "name": "cron.clear.all.cache",
+      "type": "java.lang.String",
+      "description": "Spring cron expression to clear all JDBC cache."
+    }
+  ]
+}

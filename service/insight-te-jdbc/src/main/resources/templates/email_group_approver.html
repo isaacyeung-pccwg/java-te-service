@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+Dear <span th:text="|${groupRecipientName}|"></span>,<br/>
+<br/>
+We seek your review and Group approval for this PCCW Global staff travel request, with details as attached.<br/>
+<br/>
+Please click ‘Reply All’ to this email so as to advise if it is ‘Approved’ or ‘Denied’.<br/>
+<br/>
+Thank you for your kind attention to this request.<br/>
+<br/>
+Regards,<br/>
+CEO<br/>
+on behalf the PCCW Global business unit<br/>
+<br/>
+****************************************************************<br/>
+Reference number : <span th:text="${te.getOTRefNo()}"></span><br/>
+Request Date : <span th:text="|${#dates.format(te.getReqDate(), 'dd-MMM-yyyy')}|"></span><br/>
+Requester : <span th:text="${te.getRequesterVo().getFullName()}"></span><br/>
+Currency : <span th:text="${te.getLocalCcy()}"></span><br/><br />
+Total Balance : <span th:text="${#numbers.formatDecimal((te.getBalance() == null ? 0.0 : te.getBalance()), 1, 'COMMA', 2, 'POINT')}"></span><br/><br/>
+
+Justification for Group Approval:<br/><br/>
+<span th:if="${!#strings.isEmpty(te.getTravelFareJust())}">
+Justification for Travel Fare :<br/>
+<span th:utext="${te.getTravelFareJust() ?: ''}"></span><br/><br/>
+</span>
+<span th:if="${!#strings.isEmpty(te.getHotelJust())}">
+Justification for Hotel:<br/>
+<span th:utext="${te.getHotelJust() ?: ''}"></span><br/><br/>
+</span>
+<span th:if="${!#strings.isEmpty(te.getAddTptJust())}">
+Justification for Additional Transport:<br/>
+<span th:utext="${te.getAddTptJust() ?: ''}"></span><br/><br/>
+</span>
+<br/>
+****************************************************************<br/>
+</html>
+

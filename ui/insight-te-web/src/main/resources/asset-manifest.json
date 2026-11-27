@@ -1,0 +1,26 @@
+{
+  "files": {
+    "main.css": "./static/css/main.d9dac473.chunk.css",
+    "main.js": "./static/js/main.d9d78460.chunk.js",
+    "main.js.map": "./static/js/main.d9d78460.chunk.js.map",
+    "runtime-main.js": "./static/js/runtime-main.32e4555d.js",
+    "runtime-main.js.map": "./static/js/runtime-main.32e4555d.js.map",
+    "static/css/2.9307dd56.chunk.css": "./static/css/2.9307dd56.chunk.css",
+    "static/js/2.3fc33696.chunk.js": "./static/js/2.3fc33696.chunk.js",
+    "static/js/2.3fc33696.chunk.js.map": "./static/js/2.3fc33696.chunk.js.map",
+    "index.html": "./index.html",
+    "precache-manifest.71b53fc8f0ca8229cc10354210c2c565.js": "./precache-manifest.71b53fc8f0ca8229cc10354210c2c565.js",
+    "service-worker.js": "./service-worker.js",
+    "static/css/2.9307dd56.chunk.css.map": "./static/css/2.9307dd56.chunk.css.map",
+    "static/css/main.d9dac473.chunk.css.map": "./static/css/main.d9dac473.chunk.css.map",
+    "static/js/2.3fc33696.chunk.js.LICENSE.txt": "./static/js/2.3fc33696.chunk.js.LICENSE.txt",
+    "static/media/index.css": "./static/media/open-sans-latin-800italic.c62c3eea.woff2"
+  },
+  "entrypoints": [
+    "static/js/runtime-main.32e4555d.js",
+    "static/css/2.9307dd56.chunk.css",
+    "static/js/2.3fc33696.chunk.js",
+    "static/css/main.d9dac473.chunk.css",
+    "static/js/main.d9d78460.chunk.js"
+  ]
+}

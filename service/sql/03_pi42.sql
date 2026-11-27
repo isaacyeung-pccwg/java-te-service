@@ -1,0 +1,2 @@
+INSERT INTO tblGenericCode (CodeType, CodeCat, CodeValue, ActiveFlag) VALUES ('TE', 'GrpApprEmail', 'klaw@pccwglobal.com', '1');
+INSERT INTO tblGenericCode (CodeType, CodeCat, CodeValue, ActiveFlag) VALUES ('TE', 'GrpApprEmail', 'x-qc-klau@pccwglobal.com', '1');

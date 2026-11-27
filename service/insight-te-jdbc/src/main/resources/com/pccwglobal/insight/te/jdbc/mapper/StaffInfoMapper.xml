@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pccwglobal.insight.te.jdbc.mapper.StaffInfoMapper">
+  <resultMap id="SimpleJoinResult" type="com.pccwglobal.insight.te.common.vo.StaffInfoVo">
+    <id column="loginName" jdbcType="VARCHAR" property="loginName"/>
+    <result column="staffNameFirst" jdbcType="VARCHAR" property="staffNameFirst"/>
+    <result column="staffNameLast" jdbcType="VARCHAR" property="staffNameLast"/>
+    <result column="staffNickname" jdbcType="VARCHAR" property="staffNickname"/>
+    <result column="staffNameChinese" jdbcType="VARCHAR" property="staffNameChinese"/>
+    <result column="manNo" jdbcType="VARCHAR" property="manNo"/>
+    <result column="dateJoined" jdbcType="DATE" property="dateJoined"/>
+    <result column="dateQuit" jdbcType="DATE" property="dateQuit"/>
+    <result column="sex" jdbcType="VARCHAR" property="sex"/>
+    <result column="nationality" jdbcType="VARCHAR" property="nationality"/>
+    <result column="grade" jdbcType="VARCHAR" property="grade"/>
+    <result column="leaveEntitled" jdbcType="DECIMAL" property="leaveEntitled"/>
+    <result column="leaveBalance" jdbcType="DECIMAL" property="leaveBalance"/>
+    <result column="lastYrBalance" jdbcType="DECIMAL" property="lastYrBalance"/>
+    <result column="floaterleave" jdbcType="DECIMAL" property="floaterleave"/>
+    <result column="email" jdbcType="VARCHAR" property="email"/>
+    <result column="subRegionID" jdbcType="VARCHAR" property="subRegionID"/>
+    <result column="isStaff" jdbcType="VARCHAR" property="isStaff"/>
+    <result column="payCurr" jdbcType="VARCHAR" property="payCurr"/>
+    <result column="staffNo" jdbcType="VARCHAR" property="staffNo"/>
+    <result column="nonRegular" jdbcType="VARCHAR" property="nonRegular"/>
+    <result column="title" jdbcType="VARCHAR" property="title"/>
+    <result column="titleText" jdbcType="VARCHAR" property="titleText"/>
+    <result column="officeLocation" jdbcType="VARCHAR" property="officeLocation"/>
+    <result column="officeLocationText" jdbcType="VARCHAR" property="officeLocationText"/>
+    <result column="department" jdbcType="VARCHAR" property="department"/>
+    <result column="departmentText" jdbcType="VARCHAR" property="departmentText"/>
+    <result column="company" jdbcType="VARCHAR" property="company"/>
+    <result column="companyText" jdbcType="VARCHAR" property="companyText"/>
+    <result column="position" jdbcType="VARCHAR" property="position"/>
+  </resultMap>
+</mapper>

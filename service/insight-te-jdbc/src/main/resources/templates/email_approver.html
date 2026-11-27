@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+This is to notify you that Travel and Entertainment application <span th:text="${te.getOTRefNo()}"></span> is <span th:text="${newStatus}"></span>.<br/>
+<br/>
+Reference number : <span th:text="${te.getOTRefNo()}"></span><br/>
+Request Date : <span th:text="|${#dates.format(te.getReqDate(), 'dd-MMM-yyyy')}|"></span><br/>
+Requester : <span th:text="${te.getRequesterVo().getFullName()}"></span><br/>
+Currency : <span th:text="${te.getLocalCcy()}"></span><br/>
+Class of Travel Entitlement : <span th:text="${te.getTravelClass()}"></span><br/>
+
+
+<p th:each="plan, iStat: ${te.getTravelPlans()}">
+  Details - <span th:text="${iStat.index+1}"></span><br/>
+  Date From : <span th:text="|${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getFrom(), 'dd-MMM-yyyy')}|"></span><br/>
+  Date To : <span th:text="|${T(com.pccwglobal.insight.te.common.utils.Utils).formatStringDate(plan.getTo(), 'dd-MMM-yyyy')}|"></span><br/>
+  Destination(s) : <span th:text="${plan.getDestText()}"></span><br/>
+  Cities : <span th:text="${plan.getCity()}"></span><br/>
+  Flight time(Hrs) :  <span th:text="${#numbers.formatDecimal((plan.getFlightHour() == null ? 0.0 : plan.getFlightHour()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+  Reasons for Travel : <span th:text="${plan.getReason()}"></span><br/>
+  Contact (Place Number) : <span th:text="${plan.getContact()}"></span><br/>
+  Total Hotel Rm Charges : <span th:text="${#numbers.formatDecimal((plan.getHotelAndTax() == null ? 0.0 : plan.getHotelAndTax()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+  Air Fare (Discounted) : <span th:text="${#numbers.formatDecimal((plan.getAirFare() == null ? 0.0 : plan.getAirFare()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+  Entertainment : <span th:text="${#numbers.formatDecimal((plan.getEntertainment() == null ? 0.0 : plan.getEntertainment()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+  Total Cost : <span th:text="${#numbers.formatDecimal((plan.getTotalCost() == null ? 0.0 : plan.getTotalCost()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+</p>
+
+Total Balance : <span th:text="${#numbers.formatDecimal((te.getBalance() == null ? 0.0 : te.getBalance()), 1, 'COMMA', 2, 'POINT')}"></span><br/>
+Addition Remarks : <span th:text="${te.getAddRemark()}"></span><br/>
+Duty Backup : <span th:text="${te.getCoverDutyVo()?.getFullName()}"></span><br/>
+
+
+************************************************************<br/>
+Please Note: If clicking on the URL does not work,<br/>
+please copy and paste the entire URL in your browser window<br/>
+************************************************************<br/>
+
+<p th:text="|${appUrlPrefix}${te.getID()}|"></p>

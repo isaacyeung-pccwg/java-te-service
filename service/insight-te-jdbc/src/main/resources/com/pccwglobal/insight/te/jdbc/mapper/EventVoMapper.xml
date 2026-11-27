@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pccwglobal.insight.te.jdbc.mapper.EventVoMapper">
+  <resultMap id="SimpleJoinResult" type="com.pccwglobal.insight.te.common.vo.EventVo">
+    <id column="ID" jdbcType="INTEGER" property="ID"/>
+    <result column="Name" jdbcType="VARCHAR" property="name"/>
+    <result column="StartDate" jdbcType="TIMESTAMP" property="startDate"/>
+    <result column="EndDate" jdbcType="TIMESTAMP" property="endDate"/>
+    <result column="CountryID" jdbcType="VARCHAR" property="countryID"/>
+    <result column="City" jdbcType="VARCHAR" property="city"/>
+    <result column="ReasonCode" jdbcType="VARCHAR" property="reasonCode"/>
+    <result column="ReasonOthers" jdbcType="VARCHAR" property="reasonOther"/>
+    <result column="Justification" jdbcType="VARCHAR" property="justification"/>
+  </resultMap>
+</mapper>

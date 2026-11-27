@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+  PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+  "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+  <classPathEntry
+    location="target/classes"/>
+
+  <context id="InsightExpenseClaim" targetRuntime="MyBatis3DynamicSQL">
+    <plugin type="org.mybatis.generator.plugins.EqualsHashCodePlugin"/>
+    <plugin type="org.mybatis.generator.plugins.FluentBuilderMethodsPlugin"/>
+    <plugin type="org.mybatis.generator.plugins.MapperAnnotationPlugin"/>
+    <plugin type="org.mybatis.generator.plugins.RowBoundsPlugin"/>
+    <plugin type="org.mybatis.generator.plugins.SerializablePlugin"/>
+    <plugin type="org.mybatis.generator.plugins.ToStringPlugin"/>
+    <plugin type="com.pccwglobal.insight.mybatis.generator.plugin.MybatisFieldValidationPlugin"/>
+    <plugin type="com.pccwglobal.insight.mybatis.generator.plugin.MySqlPaginationPlugin"/>
+
+    <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+      connectionURL="jdbc:mysql://172.26.12.62:3306/Insight_20101202?autoReconnect=true&amp;useLegacyDatetimeCode=false&amp;serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true"
+      userId="ukuatdeveloper"
+      password="Migrate_LDN_2021">
+    </jdbcConnection>
+
+    <javaTypeResolver>
+      <property name="forceBigDecimals" value="false"/>
+    </javaTypeResolver>
+
+    <javaModelGenerator targetPackage="com.pccwglobal.insight.te.jdbc.mapper"
+      targetProject="src/main/java">
+      <property name="enableSubPackages" value="true"/>
+      <property name="trimStrings" value="true"/>
+      <property name="overwrite" value="true"/>
+    </javaModelGenerator>
+
+    <sqlMapGenerator targetPackage="com.pccwglobal.insight.te.jdbc.mapper"
+      targetProject="src/main/resources">
+      <property name="enableSubPackages" value="true"/>
+    </sqlMapGenerator>
+
+    <javaClientGenerator type="XMLMAPPER"
+      targetPackage="com.pccwglobal.insight.te.jdbc.mapper"
+      targetProject="src/main/java">
+      <property name="enableSubPackages" value="true"/>
+      <property name="mybatis.generator.overwrite" value="false"/>
+    </javaClientGenerator>
+    <table schema="WebHynet" tableName="tblAppStatus" domainObjectName="AppStatus">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblCity" domainObjectName="City">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblCountry" domainObjectName="Country">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblCo_Entities" domainObjectName="CompanyEntity">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblDepartment" domainObjectName="Department">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblExchange" domainObjectName="Exchange">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblGroups" domainObjectName="Group">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblOT_CompAppr"
+      domainObjectName="OverseaTravelCompanyApprover">
+      <property name="useActualColumnNames" value="true"/>
+      <ignoreColumn column="AutoIncID"/>
+    </table>
+    <table schema="WebHynet" tableName="tblOvTrvl" domainObjectName="OverseaTravel">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+      <columnOverride column="Class" property="travelClass" javaType="String" jdbcType="VARCHAR"/>
+      <columnOverride column="DateFrm1" property="dateFrm1" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="DateTo1" property="dateTo1" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="DateFrm2" property="dateFrm2" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="DateTo2" property="dateTo2" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="DateFrm3" property="dateFrm3" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="DateTo3" property="dateTo3" javaType="String" jdbcType="DATE"/>
+      <columnOverride column="Date1" property="date1" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="Date2" property="date2" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="Date3" property="date3" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="Date4" property="date4" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="Date5" property="date5" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="Date6" property="date6" javaType="String" jdbcType="TIMESTAMP"/>
+      <columnOverride column="ProcessDate" property="processDate" javaType="String"
+        jdbcType="TIMESTAMP"/>
+    </table>
+    <table schema="WebHynet" tableName="tblReportingLevel" domainObjectName="ReportingLevel">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblStaffRegion" domainObjectName="StaffRegion">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblSalesRegion" domainObjectName="SalesRegion">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblStaffInfo" domainObjectName="StaffInfo">
+      <property name="useActualColumnNames" value="true"/>
+      <ignoreColumn column="Email_bak"/>
+    </table>
+    <table schema="WebHynet" tableName="tblStaffGps" domainObjectName="StaffGroup">
+      <property name="useActualColumnNames" value="true"/>
+      <ignoreColumn column="AutoIncID"/>
+    </table>
+    <table schema="WebHynet" tableName="tblTitle" domainObjectName="Title">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblGenericCode" domainObjectName="GenericCode">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblEMEvent" domainObjectName="EventManagementEvent">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblTEJoinEvent" domainObjectName="JoinEvent">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblEMEventEnroll" domainObjectName="EventEnrolment">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="USER" domainObjectName="User">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="USER_ID" sqlStatement="mysql" identity="true"/>
+      <ignoreColumn column="SYSTEM_ID"/>
+    </table>
+    <table schema="WebHynet" tableName="ROLE" domainObjectName="Role">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ROLE_ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="USER_ROLE_REL" domainObjectName="UserRoleRel">
+      <property name="useActualColumnNames" value="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblBRBudget" domainObjectName="BRBudget">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblVendor" domainObjectName="Vendor">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblPCActFlow" domainObjectName="PCActFlow">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblBRBudgetLine" domainObjectName="BRBudgetLine">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+    <table schema="WebHynet" tableName="tblTEJustification" domainObjectName="TEJustification">
+      <property name="useActualColumnNames" value="true"/>
+      <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+    </table>
+        <table schema="WebHynet" tableName="tblTEEventLog" domainObjectName="TEEventLog">
+          <property name="useActualColumnNames" value="true"/>
+          <generatedKey column="ID" sqlStatement="mysql" identity="true"/>
+        </table>
+  </context>
+</generatorConfiguration>

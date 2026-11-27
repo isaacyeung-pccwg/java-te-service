@@ -1,0 +1,14 @@
+plugins:
+  csslint:
+    enabled: true
+  sonar-java:
+    enabled: true
+    config:
+      sonar.java.source: 8
+
+exclude_patterns:
+- "/**/target"
+- "**/insigth-te-ui/**"
+- "**/build/**"
+- "**/cypress/**"
+- "**/node_modules/**"
